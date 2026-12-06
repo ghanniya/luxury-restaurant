@@ -15,10 +15,6 @@ export function ResilientImage({
   fallbackTitle,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
-  const imageSrc = src.replace(
-    '/src/assets/images/',
-    '/assets/maison-verre/',
-  );
 
   if (hasError) {
     return (
@@ -37,7 +33,7 @@ export function ResilientImage({
 
   return (
     <img
-      src={imageSrc}
+      src={src}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

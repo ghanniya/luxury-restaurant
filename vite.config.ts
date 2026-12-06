@@ -58,6 +58,15 @@ function staticMediaPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), staticMediaPlugin()],
+  server: {
+    watch: {
+      ignored: [
+        '**/node_modules/**',
+        '**/.git/**',
+        '**/src/assets/images/**',
+      ],
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

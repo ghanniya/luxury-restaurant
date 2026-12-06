@@ -101,29 +101,46 @@ export function ReservationModal({
           .join('\n')
       : 'None';
 
-    setError('');
+setError('');
     setIsSending(true);
     try {
+      const reservationMessage = [
+        `Confirmation: ${code}`,
+        `Guest: ${trimmedName}`,
+        `Email: ${trimmedEmail}`,
+        `Date: ${date}`,
+        `Time: ${time}`,
+        `Party size: ${partySize}`,
+        `Preferred creation: ${selectedDish?.title ?? 'No preference'}`,
+        `Food order:\n${foodOrderSummary}`,
+        ...(orderedMenuItems.length
+          ? [`Estimated food total: ${formatCurrency(foodOrderTotal)}`]
+          : []),
+        `Notes: ${notes.trim() || 'None'}`,
+      ].join('\n');
+
+      // 1. Restaurant / Owner email (existing behavior)
       await sendRestaurantEmail({
         recipient: EMAIL_RECIPIENTS.reservations,
         subject: `New table reservation request ${code}`,
         fromName: trimmedName,
         replyTo: trimmedEmail,
-        message: [
-          `Confirmation: ${code}`,
-          `Guest: ${trimmedName}`,
-          `Email: ${trimmedEmail}`,
-          `Date: ${date}`,
-          `Time: ${time}`,
-          `Party size: ${partySize}`,
-          `Preferred creation: ${selectedDish?.title ?? 'No preference'}`,
-          `Food order:\n${foodOrderSummary}`,
-          ...(orderedMenuItems.length
-            ? [`Estimated food total: ${formatCurrency(foodOrderTotal)}`]
-            : []),
-          `Notes: ${notes.trim() || 'None'}`,
-        ].join('\n'),
+        message: reservationMessage,
       });
+
+      // 2. Guest confirmation auto-reply (agar alag template use karna ho to yahan templateId pass kar sakte hain)
+      try {
+        await sendRestaurantEmail({
+          recipient: trimmedEmail,
+          subject: `Reservation confirmed ${code} - Maison Verre`,
+          fromName: 'Maison Verre',
+          replyTo: EMAIL_RECIPIENTS.reservations,
+          message: reservationMessage,
+        });
+      } catch (autoReplyError) {
+        console.error('Guest confirmation email failed:', autoReplyError);
+      }
+
       setConfirmationId(code);
     } catch (sendError) {
       setError(

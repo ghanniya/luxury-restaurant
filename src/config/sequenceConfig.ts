@@ -14,8 +14,25 @@
  * 3. `startFrame`: Number of the first frame file.
  *    - Use 0 if your sequence starts at 0000.jpg (current files)
  *    - Use 1 if your sequence starts at 0001.jpg
+ *
+ * These values can also be overridden through VITE_SCROLL_SEQUENCE_* settings.
  * ============================================================================
  */
+function readIntegerSetting(
+  value: string | undefined,
+  fallback: number,
+  minimum: number,
+): number {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= minimum ? parsed : fallback;
+}
+
+const DEFAULT_FOLDER_PATH = '/frames/VideoProject4-ezgif-split/';
+const configuredFolderPath =
+  (import.meta.env.VITE_SCROLL_SEQUENCE_PATH as string | undefined)?.trim();
+const configuredExtension =
+  (import.meta.env.VITE_SCROLL_SEQUENCE_FILE_EXTENSION as string | undefined)?.trim();
+
 export interface SequenceConfig {
   folderPath: string;
   totalFrames: number;
@@ -29,18 +46,26 @@ export interface SequenceConfig {
 }
 
 export const SEQUENCE_CONFIG: SequenceConfig = {
-  // >>> UPDATE FOLDER PATH HERE <<<
-  folderPath: '/frames/VideoProject4-ezgif-split/',
+  folderPath: configuredFolderPath || DEFAULT_FOLDER_PATH,
 
-  // >>> UPDATE TOTAL FRAME COUNT HERE <<<
-  totalFrames: 369,
+  totalFrames: readIntegerSetting(
+    import.meta.env.VITE_SCROLL_SEQUENCE_TOTAL_FRAMES as string | undefined,
+    369,
+    1,
+  ),
 
-  // >>> UPDATE STARTING FRAME INDEX (0 for 0000.jpg, 1 for 0001.jpg) <<<
-  startFrame: 0,
+  startFrame: readIntegerSetting(
+    import.meta.env.VITE_SCROLL_SEQUENCE_START_FRAME as string | undefined,
+    0,
+    0,
+  ),
 
-  // Filename formatting: padLength 4 + '.jpg' -> 0000.jpg ... 0368.jpg
-  padLength: 4,
-  fileExtension: '.jpg',
+  padLength: readIntegerSetting(
+    import.meta.env.VITE_SCROLL_SEQUENCE_PAD_LENGTH as string | undefined,
+    4,
+    1,
+  ),
+  fileExtension: configuredExtension || '.jpg',
 
   // Dark warm-lit backdrop tone (#090807)
   canvasBackground: '#090807',

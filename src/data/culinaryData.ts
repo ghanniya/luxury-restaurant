@@ -1,3 +1,5 @@
+import { RESTAURANT_IMAGES } from '../config/images';
+
 export interface SignatureDish {
   id: string;
   shortTitle: string;
@@ -30,7 +32,7 @@ export interface MenuCategory {
 export const RESTAURANT_NAME = 'Maison Verre';
 
 export const HERO_AMBIANCE_IMAGE =
-  '/src/assets/images/hero_dining_ambiance_1796476621360.jpg';
+  RESTAURANT_IMAGES.heroDining;
 
 export const SIGNATURE_DISHES: SignatureDish[] = [
   {
@@ -42,7 +44,7 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
       'Imported Japanese Wagyu, char-grilled to perfection, served with truffle butter and roasted bone marrow.',
     pairing: '2018 Pauillac Cabernet Blend',
     price: 118,
-    image: '/src/assets/images/dish_wagyu_ribeye_1796476621837.jpg',
+    image: RESTAURANT_IMAGES.wagyuRibeye,
   },
   {
     id: 'chilean-sea-bass',
@@ -53,7 +55,7 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
       'Served on a bed of saffron risotto with a lemon-caper beurre blanc sauce.',
     pairing: '2021 Meursault Premier Cru',
     price: 64,
-    image: '/src/assets/images/dish_chilean_seabass_1796476622456.jpg',
+    image: RESTAURANT_IMAGES.chileanSeaBass,
   },
   {
     id: 'truffle-tagliatelle',
@@ -64,7 +66,7 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
       'Handmade pasta tossed in a rich Parmigiano-Reggiano cream sauce, topped with shaved Italian black truffles.',
     pairing: '2019 Barbaresco Nebbiolo',
     price: 56,
-    image: '/src/assets/images/dish_truffle_tagliatelle_1796476621892.jpg',
+    image: RESTAURANT_IMAGES.truffleTagliatelle,
   },
 ];
 
@@ -74,7 +76,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '01',
     kicker: 'First Impressions',
     title: 'Artisanal Starters (Appetizers)',
-    image: '/src/assets/images/menu_artisanal_starters_1796477134366.jpg',
+    image: RESTAURANT_IMAGES.artisanalStarters,
     imageAlt: 'Pan-seared Hokkaido jumbo scallops with caviar and cauliflower purée',
     items: [
       {
@@ -112,7 +114,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '02',
     kicker: 'Garden & Kettle',
     title: 'Soups & Greens',
-    image: '/src/assets/images/menu_soups_greens_1796477135311.jpg',
+    image: RESTAURANT_IMAGES.soupsAndGreens,
     imageAlt: 'Classic Lobster Bisque with poached Maine lobster and cognac cream',
     items: [
       {
@@ -143,7 +145,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '03',
     kicker: 'Artisanal Pasta Atelier',
     title: 'Handcrafted Pasta & Risotto',
-    image: '/src/assets/images/dish_truffle_tagliatelle_1796476621892.jpg',
+    image: RESTAURANT_IMAGES.truffleTagliatelle,
     imageAlt: 'Handmade truffle pasta and risotto crafted fresh daily',
     items: [
       {
@@ -168,7 +170,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     kicker: 'Prime Dry-Aged Hearth',
     title: 'The Butcher’s Block (Prime Cuts)',
     note: 'All steaks are grass-fed, dry-aged for 28 days, and served with your choice of Peppercorn, Mushroom, or Béarnaise sauce.',
-    image: '/src/assets/images/dish_wagyu_ribeye_1796476621837.jpg',
+    image: RESTAURANT_IMAGES.wagyuRibeye,
     imageAlt: 'Prime dry-aged char-grilled steak with herb butter and bone marrow',
     items: [
       {
@@ -199,7 +201,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '05',
     kicker: 'Coastal & Heritage',
     title: 'From The Sea & Poultry',
-    image: '/src/assets/images/dish_chilean_seabass_1796476622456.jpg',
+    image: RESTAURANT_IMAGES.chileanSeaBass,
     imageAlt: 'Pan-seared coastal fish fillet over saffron risotto and herb emulsion',
     items: [
       {
@@ -230,7 +232,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '06',
     kicker: 'Table Accompaniments',
     title: 'Signature Sides',
-    image: '/src/assets/images/menu_signature_sides_1796477135178.jpg',
+    image: RESTAURANT_IMAGES.signatureSides,
     imageAlt: 'Truffle & Parmesan hand-cut fries and grilled asparagus with lemon zest',
     items: [
       {
@@ -260,7 +262,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '07',
     kicker: 'Sweet Finale',
     title: 'Decadent Desserts',
-    image: '/src/assets/images/menu_decadent_desserts_1796477135090.jpg',
+    image: RESTAURANT_IMAGES.decadentDesserts,
     imageAlt: '24K Gold Valrhona Chocolate Fondant with Madagascar vanilla bean gelato',
     items: [
       {
@@ -291,7 +293,7 @@ export const LUXURY_MENU_CATEGORIES: MenuCategory[] = [
     number: '08',
     kicker: 'Zero-Proof & Botanicals',
     title: 'Elixirs & Artisanal Beverages',
-    image: '/src/assets/images/menu_elixirs_beverages_1796477135865.jpg',
+    image: RESTAURANT_IMAGES.elixirsAndBeverages,
     imageAlt: 'Smoked Rosemary and Grapefruit craft mocktail in crystal coupe glass',
     items: [
       {
@@ -339,70 +341,70 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Main Dining Room',
     subtitle: 'Candlelit Seating Area',
     category: 'Ambiance',
-    image: '/src/assets/images/hero_dining_ambiance_1796476621360.jpg',
+    image: RESTAURANT_IMAGES.galleryDiningRoom,
   },
   {
     id: 'open-kitchen',
     title: 'The Chef’s Pass',
     subtitle: 'Open Exhibition Kitchen',
     category: 'Kitchen',
-    image: '/src/assets/images/gallery_open_kitchen_1796477336970.jpg',
+    image: RESTAURANT_IMAGES.openKitchen,
   },
   {
     id: 'wagyu-closeup',
-    title: 'A5 Wagyu Ribeye',
-    subtitle: 'Truffle Butter & Marrow',
+    title: 'Prime Tarragon Steak',
+    subtitle: 'Herb Butter & Roasted Vegetables',
     category: 'Dishes',
-    image: '/src/assets/images/dish_wagyu_ribeye_1796476621837.jpg',
+    image: RESTAURANT_IMAGES.galleryTarragonSteak,
   },
   {
     id: 'seabass-closeup',
     title: 'Chilean Sea Bass',
     subtitle: 'Saffron Risotto & Beurre Blanc',
     category: 'Dishes',
-    image: '/src/assets/images/dish_chilean_seabass_1796476622456.jpg',
+    image: RESTAURANT_IMAGES.galleryChileanSeaBass,
   },
   {
     id: 'tagliatelle-closeup',
     title: 'Black Truffle Pasta',
     subtitle: 'Handmade Tagliatelle',
     category: 'Dishes',
-    image: '/src/assets/images/dish_truffle_tagliatelle_1796476621892.jpg',
+    image: RESTAURANT_IMAGES.galleryTruffleTagliatelle,
   },
   {
     id: 'scallops-closeup',
     title: 'Hokkaido Scallops',
     subtitle: 'Cauliflower Purée & Caviar',
     category: 'Dishes',
-    image: '/src/assets/images/menu_artisanal_starters_1796477134366.jpg',
+    image: RESTAURANT_IMAGES.galleryHokkaidoScallops,
   },
   {
-    id: 'bisque-closeup',
-    title: 'Lobster Bisque',
-    subtitle: 'Cognac Cream & Maine Lobster',
+    id: 'lobster-ravioli-closeup',
+    title: 'Lobster Ravioli',
+    subtitle: 'Saffron Cream & Fresh Herbs',
     category: 'Dishes',
-    image: '/src/assets/images/menu_soups_greens_1796477135311.jpg',
+    image: RESTAURANT_IMAGES.galleryLobsterRavioli,
   },
   {
-    id: 'sides-closeup',
-    title: 'Signature Sides',
-    subtitle: 'Truffle Fries & Asparagus',
+    id: 'dynamite-prawns-closeup',
+    title: 'Dynamite Prawns',
+    subtitle: 'Crispy Prawns & Signature Glaze',
     category: 'Dishes',
-    image: '/src/assets/images/menu_signature_sides_1796477135178.jpg',
+    image: RESTAURANT_IMAGES.galleryDynamitePrawns,
   },
   {
     id: 'dessert-closeup',
     title: '24K Gold Fondant',
     subtitle: 'Valrhona Lava & Gelato',
     category: 'Dishes',
-    image: '/src/assets/images/menu_decadent_desserts_1796477135090.jpg',
+    image: RESTAURANT_IMAGES.galleryGoldFondant,
   },
   {
-    id: 'elixir-closeup',
-    title: 'Botanical Bar',
-    subtitle: 'Smoked Rosemary Elixir',
-    category: 'Ambiance',
-    image: '/src/assets/images/menu_elixirs_beverages_1796477135865.jpg',
+    id: 'sizzling-brownie-closeup',
+    title: 'Sizzling Brownie',
+    subtitle: 'Warm Chocolate & Vanilla Gelato',
+    category: 'Dishes',
+    image: RESTAURANT_IMAGES.gallerySizzlingBrownie,
   },
 ];
 
